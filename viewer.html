@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickTrans PDF Reader</title>
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="content.css">
+</head>
+<body>
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <div class="toolbar-left">
+      <span class="toolbar-brand">QuickTrans Reader</span>
+      <span id="pageInfo" class="toolbar-info">加载中...</span>
+    </div>
+    <div class="toolbar-center">
+      <button id="prevPage" class="tb-btn" title="上一页">◀</button>
+      <input id="pageInput" type="number" min="1" value="1" title="跳转到页码">
+      <span id="pageCount">/ --</span>
+      <button id="nextPage" class="tb-btn" title="下一页">▶</button>
+    </div>
+    <div class="toolbar-right">
+      <button id="zoomOut" class="tb-btn" title="缩小">−</button>
+      <span id="zoomLevel">100%</span>
+      <button id="zoomIn" class="tb-btn" title="放大">+</button>
+      <button id="fitWidth" class="tb-btn" title="适应宽度">↔</button>
+    </div>
+  </div>
+
+  <!-- PDF Container -->
+  <div id="viewerContainer">
+    <div id="viewer"></div>
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <p>正在加载 PDF...</p>
+  </div>
+
+  <!-- Error message -->
+  <div id="errorOverlay" style="display:none;">
+    <div class="error-content">
+      <h2>无法加载 PDF</h2>
+      <p id="errorMsg"></p>
+      <button id="retryBtn" class="tb-btn">重试</button>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

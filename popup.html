@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickTrans 设置</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <h1>QuickTrans</h1>
+      <p class="subtitle">学术论文翻译</p>
+      <p class="subtitle">鼠标悬浮->翻译单词 鼠标选中->翻译选中内容</p>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label" for="apiKey">DeepSeek API Key</label>
+      <div class="input-wrapper">
+        <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off">
+        <button id="toggleKey" class="icon-btn" title="显示/隐藏">👁</button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="toggle-label">
+        <span>启用翻译</span>
+        <input type="checkbox" id="enabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-group">
+      <label class="toggle-label">
+        <span>自动拦截 PDF</span>
+        <input type="checkbox" id="autoPdf" checked>
+        <span class="toggle-slider"></span>
+      </label>
+      <p class="setting-hint">自动将 PDF 链接用内置阅读器打开</p>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label" for="hoverDelay">悬停延迟 <span id="delayValue">500</span>ms</label>
+      <input type="range" id="hoverDelay" min="200" max="1500" step="100" value="500">
+    </div>
+
+    <div class="button-row">
+      <button id="save" class="btn-primary">保存 API Key</button>
+      <button id="clearCache" class="btn-secondary">清除缓存</button>
+    </div>
+
+    <div class="button-row" style="margin-top: 8px;">
+      <button id="openInViewer" class="btn-secondary" style="flex:1;">用阅读器打开当前页面</button>
+    </div>
+
+    <div id="status" class="status-msg"></div>
+
+    <div class="popup-footer">
+      <p>悬停在英文单词上即可自动翻译</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
